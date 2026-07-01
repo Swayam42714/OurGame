@@ -1,0 +1,361 @@
+:root {
+  color: #183036;
+  background: #f6f1e8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(109, 198, 202, 0.24), rgba(246, 241, 232, 0) 34%),
+    #f6f1e8;
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 24px 0 30px;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 4px 16px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-row svg {
+  color: #167a7f;
+}
+
+h1 {
+  margin: 0;
+  color: #183036;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 850;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+.topbar p {
+  margin: 7px 0 0;
+  color: #5c6d62;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.score-panel {
+  min-width: 104px;
+  padding: 10px 12px;
+  border: 1px solid rgba(24, 48, 54, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  text-align: right;
+}
+
+.score-panel strong {
+  display: block;
+  color: #167a7f;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.score-panel span {
+  color: #5c6d62;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.control-band {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(24, 48, 54, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.segmented button,
+.primary-button,
+.icon-button,
+.win-banner button {
+  min-height: 36px;
+  border-radius: 6px;
+  color: #264148;
+  cursor: pointer;
+  font-weight: 800;
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.segmented button {
+  padding: 0 11px;
+  background: transparent;
+}
+
+.segmented button.active {
+  background: #183036;
+  color: #fff8ec;
+}
+
+.segmented button:hover,
+.primary-button:hover,
+.icon-button:hover,
+.win-banner button:hover {
+  transform: translateY(-1px);
+}
+
+.compact button {
+  width: 42px;
+  padding: 0;
+}
+
+.globe-tabs {
+  flex: 1 1 320px;
+}
+
+.primary-button,
+.icon-button,
+.toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primary-button {
+  padding: 0 14px;
+  background: #f06f5f;
+  color: white;
+}
+
+.icon-button {
+  width: 38px;
+  background: #ffffff;
+  color: #167a7f;
+  border: 1px solid rgba(24, 48, 54, 0.14);
+}
+
+.icon-button:disabled {
+  color: rgba(92, 109, 98, 0.42);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.toggle-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(24, 48, 54, 0.14);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #5c6d62;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.toggle-button.active {
+  background: #167a7f;
+  color: #ffffff;
+}
+
+.game-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(24, 48, 54, 0.18);
+  border-radius: 8px;
+  background: #fffaf0;
+  box-shadow: 0 18px 40px rgba(24, 48, 54, 0.13);
+}
+
+.game-board {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.ocean {
+  fill: #cfe9e6;
+}
+
+.globe-board .ocean {
+  fill: #c1e0e4;
+}
+
+.sphere {
+  fill: #7fc6d4;
+  stroke: rgba(24, 48, 54, 0.36);
+  stroke-width: 1.5;
+}
+
+.graticule {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.48);
+  stroke-width: 0.8;
+}
+
+.target-map path {
+  fill: rgba(255, 250, 240, 0.9);
+  stroke: none;
+}
+
+.target-map.hints-on path {
+  fill: rgba(255, 250, 240, 0.78);
+  stroke: rgba(24, 48, 54, 0.24);
+  stroke-width: 0.75;
+}
+
+.target-slots path {
+  fill: rgba(24, 48, 54, 0.08);
+  stroke: rgba(24, 48, 54, 0.42);
+  stroke-dasharray: 4 4;
+  stroke-width: 1.1;
+}
+
+.inset-map > rect {
+  fill: rgba(255, 255, 255, 0.54);
+  stroke: rgba(24, 48, 54, 0.2);
+  stroke-width: 1;
+}
+
+.inset-map .target-map path {
+  fill: rgba(255, 250, 240, 0.96);
+}
+
+.inset-map .target-map.hints-on path {
+  fill: rgba(255, 250, 240, 0.82);
+}
+
+.tray-zone {
+  fill: #fffaf0;
+}
+
+.tray-divider {
+  stroke: rgba(24, 48, 54, 0.18);
+  stroke-width: 1;
+}
+
+.piece {
+  cursor: grab;
+}
+
+.piece path {
+  fill: var(--piece-color);
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.piece.dragging {
+  cursor: grabbing;
+}
+
+.piece.dragging path {
+  stroke: #183036;
+  stroke-width: 1.8;
+}
+
+.piece.placed {
+  cursor: default;
+}
+
+.piece.placed path {
+  fill: #38a983;
+  stroke: rgba(255, 255, 255, 0.9);
+}
+
+.win-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: min(300px, calc(100% - 32px));
+  transform: translateX(-50%);
+  padding: 12px 14px;
+  border: 1px solid rgba(24, 48, 54, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 28px rgba(24, 48, 54, 0.18);
+}
+
+.win-banner strong {
+  flex: 1;
+}
+
+.win-banner button {
+  padding: 0 14px;
+  background: #183036;
+  color: #fff8ec;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100vw - 16px, 1180px);
+    padding-top: 14px;
+  }
+
+  .topbar {
+    align-items: start;
+  }
+
+  .score-panel {
+    min-width: 86px;
+  }
+
+  .region-tabs,
+  .globe-tabs {
+    width: 100%;
+  }
+
+  .segmented button {
+    flex: 1 1 auto;
+    min-width: 72px;
+    padding: 0 8px;
+    font-size: 0.82rem;
+  }
+
+  .primary-button {
+    flex: 1;
+  }
+}
